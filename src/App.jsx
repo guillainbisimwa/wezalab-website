@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useMotionValue, useScroll, useSpring, animate } from 'framer-motion'
+import { useLang } from './i18n.jsx'
 import { COMPANY, PROJECTS, SERVICES, CERTIFICATIONS, STATS, STACK, PROCESS, SECTORS, PILLARS, IMPACT, ARTICLES, MEDIUM_PROFILE } from './data.js'
 
 const Hero3D = lazy(() => import('./components/Hero3D.jsx'))
@@ -67,23 +68,34 @@ function useWebGL() {
 }
 
 /* ───────── sections ───────── */
+function LangSwitch() {
+  const { lang, setLang, t } = useLang()
+  return (
+    <div className="lang" role="group" aria-label={t.nav.lang}>
+      {['en', 'fr'].map((l) => (
+        <button key={l} className={lang === l ? 'on' : ''} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>
+      ))}
+    </div>
+  )
+}
+
 function Nav() {
+  const { t } = useLang()
   const [open, setOpen] = useState(false)
-  const links = [
-    ['about', 'About'], ['services', 'Services'], ['work', 'Work'], ['impact', 'Impact'], ['blog', 'Blog'], ['contact', 'Contact'],
-  ]
+  const links = ['about', 'services', 'work', 'impact', 'blog', 'contact']
   return (
     <header className="nav">
       <a href="#top" className="brand" onClick={() => setOpen(false)}>
         <img src="/logo-light.png" alt="WezaLab" />
       </a>
       <nav className={open ? 'open' : ''}>
-        {links.map(([id, label]) => (
-          <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
+        {links.map((id) => (
+          <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{t.nav[id]}</a>
         ))}
-        <a className="btn btn-sm" href="#contact" onClick={() => setOpen(false)}>Start a project</a>
+        <a className="btn btn-sm" href="#contact" onClick={() => setOpen(false)}>{t.nav.cta}</a>
       </nav>
-      <button className="burger" aria-label="Menu" onClick={() => setOpen((o) => !o)}>
+      <LangSwitch />
+      <button className="burger" aria-label={t.nav.menu} onClick={() => setOpen((o) => !o)}>
         <span /><span />
       </button>
     </header>
@@ -91,6 +103,7 @@ function Nav() {
 }
 
 function Hero({ webgl }) {
+  const { t, tr } = useLang()
   return (
     <section id="top" className="hero">
       <div className="hero-canvas">
@@ -99,21 +112,20 @@ function Hero({ webgl }) {
       <div className="hero-vignette" />
       <div className="container hero-inner">
         <motion.p className="eyebrow" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-          <span className="dot" /> {COMPANY.city} · {COMPANY.legal}
+          <span className="dot" /> {tr(COMPANY.city)} · {COMPANY.legal}
         </motion.p>
         <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
-          We build <span className="grad">digital products</span><br />for a connected Africa.
+          {t.hero.h1a} <span className="grad">{t.hero.h1b}</span><br />{t.hero.h1c}
         </motion.h1>
         <motion.p className="lead" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.8 }}>
-          {COMPANY.name} is a software laboratory crafting web, mobile, AI and blockchain
-          platforms in education, health, finance and agri-food.
+          {COMPANY.name} {t.hero.lead}
         </motion.p>
         <motion.div className="cta" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.8 }}>
-          <a className="btn" href="#work">Explore our work <span>→</span></a>
-          <a className="btn btn-ghost" href="#contact">Talk to us</a>
+          <a className="btn" href="#work">{t.hero.explore} <span>→</span></a>
+          <a className="btn btn-ghost" href="#contact">{t.hero.talk}</a>
         </motion.div>
       </div>
-      <a href="#about" className="scroll-hint" aria-label="Scroll down"><span /></a>
+      <a href="#about" className="scroll-hint" aria-label={t.hero.scroll}><span /></a>
     </section>
   )
 }
@@ -146,41 +158,34 @@ function Marquee() {
 }
 
 function About() {
+  const { t, tr } = useLang()
   return (
     <section id="about" className="section">
       <div className="container about-grid">
         <Reveal>
-          <p className="kicker">About us</p>
-          <h2>A laboratory where local insight meets world-class engineering.</h2>
+          <p className="kicker">{t.about.kicker}</p>
+          <h2>{t.about.h2}</h2>
         </Reveal>
         <Reveal delay={0.15}>
-          <p className="text">
-            Based in {COMPANY.city}, {COMPANY.name} {COMPANY.legal} provides bespoke software solutions tailored to
-            distinctive community needs, addressing critical societal challenges: low bandwidth, mobile-first,
-            multilingual and made to scale.
-          </p>
-          <p className="text">
-            We believe in collaboration and inclusivity. Our multidisciplinary team is passionate about creating
-            social impact through technology. Choosing WezaLab means choosing a partner committed to positive change,
-            innovation, inclusivity and sustainability.
-          </p>
-          <div className="sectors">{SECTORS.map((x) => <span key={x}>{x}</span>)}</div>
+          <p className="text">{t.about.p1({ ...COMPANY, city: tr(COMPANY.city) })}</p>
+          <p className="text">{t.about.p2}</p>
+          <div className="sectors">{SECTORS.map((x) => <span key={x.en}>{tr(x)}</span>)}</div>
         </Reveal>
       </div>
       <div className="container">
         <Reveal>
           <div className="mission">
-            <span className="kicker">Our mission</span>
-            <p>{COMPANY.mission}</p>
+            <span className="kicker">{t.about.mission}</span>
+            <p>{tr(COMPANY.mission)}</p>
           </div>
         </Reveal>
         <div className="grid pillars">
           {PILLARS.map((x, i) => (
-            <Reveal key={x.title} delay={i * 0.08}>
+            <Reveal key={x.title.en} delay={i * 0.08}>
               <div className="pillar">
                 <span className="pillar-n">0{i + 1}</span>
-                <h3>{x.title}</h3>
-                <p>{x.text}</p>
+                <h3>{tr(x.title)}</h3>
+                <p>{tr(x.text)}</p>
               </div>
             </Reveal>
           ))}
@@ -188,10 +193,10 @@ function About() {
       </div>
       <div className="container stats">
         {STATS.map((s, i) => (
-          <Reveal key={s.label} delay={i * 0.08}>
+          <Reveal key={s.label.en} delay={i * 0.08}>
             <div className="stat">
               <strong><Counter to={s.value} suffix={s.suffix} /></strong>
-              <span>{s.label}</span>
+              <span>{tr(s.label)}</span>
             </div>
           </Reveal>
         ))}
@@ -201,27 +206,28 @@ function About() {
 }
 
 function Services() {
+  const { t, tr } = useLang()
   return (
     <section id="services" className="section">
       <div className="container">
         <Reveal>
-          <p className="kicker">What we do</p>
-          <h2>Full-cycle product engineering.</h2>
+          <p className="kicker">{t.services.kicker}</p>
+          <h2>{t.services.h2}</h2>
         </Reveal>
         <div className="grid services">
           {SERVICES.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.07}>
+            <Reveal key={s.title.en} delay={i * 0.07}>
               <Tilt className="card service">
                 <div className="icon">{s.icon}</div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <h3>{tr(s.title)}</h3>
+                <p>{tr(s.text)}</p>
               </Tilt>
             </Reveal>
           ))}
         </div>
         <div className="certs">
           <Reveal>
-            <p className="kicker">Certified expertise</p>
+            <p className="kicker">{t.services.certs}</p>
           </Reveal>
           <div className="certs-grid">
             {CERTIFICATIONS.map((c, i) => (
@@ -229,9 +235,9 @@ function Services() {
                 <div className="cert">
                   <div className="cert-badge" aria-hidden="true">ISO<br />27001</div>
                   <div>
-                    <span className="cert-tag">Certified · {c.issuer}</span>
+                    <span className="cert-tag">{t.services.certified} · {c.issuer}</span>
                     <h3>{c.title}</h3>
-                    <p>{c.text}</p>
+                    <p>{tr(c.text)}</p>
                   </div>
                 </div>
               </Reveal>
@@ -244,6 +250,7 @@ function Services() {
 }
 
 function Work({ webgl }) {
+  const { t, tr } = useLang()
   const [sel, setSel] = useState(0)
   const [paused, setPaused] = useState(false)
   const p = PROJECTS[sel]
@@ -260,9 +267,9 @@ function Work({ webgl }) {
     <section id="work" className="section work">
       <div className="container">
         <Reveal>
-          <p className="kicker">Selected work</p>
-          <h2>Platforms live in the wild.</h2>
-          <p className="text narrow">Drag the carousel, pick a project, or hit the arrows. Every project below is a real, running product.</p>
+          <p className="kicker">{t.work.kicker}</p>
+          <h2>{t.work.h2}</h2>
+          <p className="text narrow">{t.work.text}</p>
         </Reveal>
       </div>
 
@@ -272,8 +279,8 @@ function Work({ webgl }) {
         ) : (
           <div className="flat-shot"><img src={p.img} alt={p.name} /></div>
         )}
-        <button className="arrow left" onClick={() => go(-1)} aria-label="Previous project">←</button>
-        <button className="arrow right" onClick={() => go(1)} aria-label="Next project">→</button>
+        <button className="arrow left" onClick={() => go(-1)} aria-label={t.work.prev}>←</button>
+        <button className="arrow right" onClick={() => go(1)} aria-label={t.work.next}>→</button>
       </div>
 
       <div className="container">
@@ -296,13 +303,13 @@ function Work({ webgl }) {
             transition={{ duration: 0.35 }}
           >
             <div>
-              <p className="cat">{p.category}</p>
+              <p className="cat">{tr(p.category)}</p>
               <h3>{p.name}</h3>
-              <p className="text">{p.desc}</p>
-              <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
+              <p className="text">{tr(p.desc)}</p>
+              <div className="tags">{p.tags.map((x, i) => <span key={i}>{tr(x)}</span>)}</div>
             </div>
             <a className="btn" href={p.url} target="_blank" rel="noreferrer">
-              Visit {p.url.replace('https://', '')} <span>↗</span>
+              {t.work.visit} {p.url.replace('https://', '')} <span>↗</span>
             </a>
           </motion.div>
         </AnimatePresence>
@@ -312,23 +319,24 @@ function Work({ webgl }) {
 }
 
 function Impact() {
+  const { t, tr } = useLang()
   return (
     <section id="impact" className="section">
       <div className="container">
         <Reveal>
-          <p className="kicker">Research & impact</p>
-          <h2>Technology for sustainable development.</h2>
-          <p className="text narrow">Beyond client work, we lead initiatives that tackle regional challenges head-on.</p>
+          <p className="kicker">{t.impact.kicker}</p>
+          <h2>{t.impact.h2}</h2>
+          <p className="text narrow">{t.impact.text}</p>
         </Reveal>
         <div className="grid impact">
           {IMPACT.map((x, i) => (
-            <Reveal key={x.title} delay={i * 0.08}>
+            <Reveal key={x.img} delay={i * 0.08}>
               <article className="impact-card">
-                <div className="impact-img"><img src={x.img} alt={x.title} loading="lazy" /></div>
+                <div className="impact-img"><img src={x.img} alt={tr(x.title)} loading="lazy" /></div>
                 <div className="impact-body">
-                  <p className="cat">{x.category}</p>
-                  <h3>{x.title}</h3>
-                  <p>{x.text}</p>
+                  <p className="cat">{tr(x.category)}</p>
+                  <h3>{tr(x.title)}</h3>
+                  <p>{tr(x.text)}</p>
                 </div>
               </article>
             </Reveal>
@@ -339,16 +347,18 @@ function Impact() {
   )
 }
 
-const fmtDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+const fmtDate = (d, lang) =>
+  new Date(d).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 
 function Blog() {
+  const { lang, t, tr } = useLang()
   return (
     <section id="blog" className="section">
       <div className="container">
         <Reveal>
-          <p className="kicker">Blog</p>
-          <h2>Notes from the lab.</h2>
-          <p className="text narrow">Articles on AI, security engineering and software craft, published on Medium.</p>
+          <p className="kicker">{t.blog.kicker}</p>
+          <h2>{t.blog.h2}</h2>
+          <p className="text narrow">{t.blog.text}</p>
         </Reveal>
         <div className="grid blog">
           {ARTICLES.map((a, i) => (
@@ -356,17 +366,17 @@ function Blog() {
               <a className="impact-card post" href={a.url} target="_blank" rel="noreferrer">
                 <div className="impact-img"><img src={a.img} alt="" loading="lazy" /></div>
                 <div className="impact-body">
-                  <p className="cat">{fmtDate(a.date)} · {a.tags.join(' · ')}</p>
-                  <h3>{a.title}</h3>
-                  <p>{a.excerpt}</p>
-                  <span className="read">Read on Medium ↗</span>
+                  <p className="cat">{fmtDate(a.date, lang)} · {a.tags.map(tr).join(' · ')}</p>
+                  <h3 lang="en">{a.title}</h3>
+                  <p>{tr(a.excerpt)}</p>
+                  <span className="read">{t.blog.read}</span>
                 </div>
               </a>
             </Reveal>
           ))}
         </div>
         <div className="blog-more">
-          <a className="btn btn-ghost" href={MEDIUM_PROFILE} target="_blank" rel="noreferrer">All articles on Medium <span>↗</span></a>
+          <a className="btn btn-ghost" href={MEDIUM_PROFILE} target="_blank" rel="noreferrer">{t.blog.all} <span>↗</span></a>
         </div>
       </div>
     </section>
@@ -374,20 +384,21 @@ function Blog() {
 }
 
 function Process() {
+  const { t, tr } = useLang()
   return (
     <section id="process" className="section">
       <div className="container">
         <Reveal>
-          <p className="kicker">How we work</p>
-          <h2>From first call to production.</h2>
+          <p className="kicker">{t.process.kicker}</p>
+          <h2>{t.process.h2}</h2>
         </Reveal>
         <div className="grid process">
           {PROCESS.map((s, i) => (
             <Reveal key={s.n} delay={i * 0.1}>
               <div className="step">
                 <span className="num">{s.n}</span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <h3>{tr(s.title)}</h3>
+                <p>{tr(s.text)}</p>
               </div>
             </Reveal>
           ))}
@@ -398,11 +409,12 @@ function Process() {
 }
 
 function Contact() {
+  const { t, tr } = useLang()
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
   const submit = (e) => {
     e.preventDefault()
-    const subject = encodeURIComponent(`Project enquiry from ${form.name}`)
+    const subject = encodeURIComponent(t.contact.subject(form.name))
     const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`)
     window.location.href = `mailto:${COMPANY.email}?subject=${subject}&body=${body}`
   }
@@ -410,13 +422,13 @@ function Contact() {
     <section id="contact" className="section contact">
       <div className="container contact-grid">
         <Reveal>
-          <p className="kicker">Contact</p>
-          <h2>Have an idea? Let’s build it.</h2>
-          <p className="text">Tell us about your project and we’ll get back to you within two working days.</p>
+          <p className="kicker">{t.contact.kicker}</p>
+          <h2>{t.contact.h2}</h2>
+          <p className="text">{t.contact.text}</p>
           <ul className="contact-list">
-            <li><span>Studio</span>{COMPANY.city}</li>
-            <li><span>Email</span><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
-            <li><span>Social</span>
+            <li><span>{t.contact.studio}</span>{tr(COMPANY.city)}</li>
+            <li><span>{t.contact.email}</span><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
+            <li><span>{t.contact.social}</span>
               <span className="socials">
                 {COMPANY.socials.map((x) => <a key={x.label} href={x.url} target="_blank" rel="noreferrer">{x.label}</a>)}
               </span>
@@ -425,10 +437,10 @@ function Contact() {
         </Reveal>
         <Reveal delay={0.15}>
           <form className="form" onSubmit={submit}>
-            <label>Name<input required value={form.name} onChange={set('name')} placeholder="Your name" /></label>
-            <label>Email<input required type="email" value={form.email} onChange={set('email')} placeholder="you@company.com" /></label>
-            <label>Project<textarea required rows="5" value={form.message} onChange={set('message')} placeholder="What would you like to build?" /></label>
-            <button className="btn" type="submit">Send message <span>→</span></button>
+            <label>{t.contact.name}<input required value={form.name} onChange={set('name')} placeholder={t.contact.namePh} /></label>
+            <label>{t.contact.email}<input required type="email" value={form.email} onChange={set('email')} placeholder={t.contact.emailPh} /></label>
+            <label>{t.contact.project}<textarea required rows="5" value={form.message} onChange={set('message')} placeholder={t.contact.projectPh} /></label>
+            <button className="btn" type="submit">{t.contact.send} <span>→</span></button>
           </form>
         </Reveal>
       </div>
@@ -437,12 +449,13 @@ function Contact() {
 }
 
 function Footer() {
+  const { t, tr } = useLang()
   return (
     <footer className="footer">
       <div className="container foot">
-        <span>© {new Date().getFullYear()} {COMPANY.name} {COMPANY.legal}. All rights reserved.</span>
-        <span className="foot-tag">{COMPANY.tagline}</span>
-        <span>Made in {COMPANY.city}</span>
+        <span>© {new Date().getFullYear()} {COMPANY.name} {COMPANY.legal}. {t.footer.rights}</span>
+        <span className="foot-tag">{tr(COMPANY.tagline)}</span>
+        <span>{t.footer.made} {tr(COMPANY.city)}</span>
       </div>
     </footer>
   )
