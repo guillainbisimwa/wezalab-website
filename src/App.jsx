@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useMotionValue, useScroll, useSpring, animate } from 'framer-motion'
-import { COMPANY, PROJECTS, SERVICES, CERTIFICATIONS, STATS, STACK, PROCESS, SECTORS, PILLARS, IMPACT } from './data.js'
+import { COMPANY, PROJECTS, SERVICES, CERTIFICATIONS, STATS, STACK, PROCESS, SECTORS, PILLARS, IMPACT, ARTICLES, MEDIUM_PROFILE } from './data.js'
 
 const Hero3D = lazy(() => import('./components/Hero3D.jsx'))
 const Showcase3D = lazy(() => import('./components/Showcase3D.jsx'))
@@ -70,7 +70,7 @@ function useWebGL() {
 function Nav() {
   const [open, setOpen] = useState(false)
   const links = [
-    ['about', 'About'], ['services', 'Services'], ['work', 'Work'], ['impact', 'Impact'], ['contact', 'Contact'],
+    ['about', 'About'], ['services', 'Services'], ['work', 'Work'], ['impact', 'Impact'], ['blog', 'Blog'], ['contact', 'Contact'],
   ]
   return (
     <header className="nav">
@@ -118,12 +118,28 @@ function Hero({ webgl }) {
   )
 }
 
+// Near-black brand colours would vanish on the dark background: show those in white.
+function logoColor(hex) {
+  const n = parseInt(hex, 16)
+  const lum = 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)
+  return lum < 90 ? '#ffffff' : `#${hex}`
+}
+
 function Marquee() {
   const items = [...STACK, ...STACK]
   return (
     <div className="marquee" aria-hidden>
       <div className="marquee-track">
-        {items.map((s, i) => <span key={i}>{s}<i>✦</i></span>)}
+        {items.map((s, i) => (
+          <span key={i} className="tech">
+            {s.icon ? (
+              <svg viewBox="0 0 24 24" style={{ color: logoColor(s.icon.hex) }}><path d={s.icon.path} fill="currentColor" /></svg>
+            ) : (
+              <b className="tech-generic">✦</b>
+            )}
+            {s.name}
+          </span>
+        ))}
       </div>
     </div>
   )
@@ -323,6 +339,40 @@ function Impact() {
   )
 }
 
+const fmtDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+
+function Blog() {
+  return (
+    <section id="blog" className="section">
+      <div className="container">
+        <Reveal>
+          <p className="kicker">Blog</p>
+          <h2>Notes from the lab.</h2>
+          <p className="text narrow">Articles on AI, security engineering and software craft, published on Medium.</p>
+        </Reveal>
+        <div className="grid blog">
+          {ARTICLES.map((a, i) => (
+            <Reveal key={a.url} delay={(i % 3) * 0.08} className={i === 0 ? 'blog-featured' : ''}>
+              <a className="impact-card post" href={a.url} target="_blank" rel="noreferrer">
+                <div className="impact-img"><img src={a.img} alt="" loading="lazy" /></div>
+                <div className="impact-body">
+                  <p className="cat">{fmtDate(a.date)} · {a.tags.join(' · ')}</p>
+                  <h3>{a.title}</h3>
+                  <p>{a.excerpt}</p>
+                  <span className="read">Read on Medium ↗</span>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+        <div className="blog-more">
+          <a className="btn btn-ghost" href={MEDIUM_PROFILE} target="_blank" rel="noreferrer">All articles on Medium <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Process() {
   return (
     <section id="process" className="section">
@@ -424,6 +474,7 @@ export default function App() {
         <Services />
         <Work webgl={webgl} />
         <Impact />
+        <Blog />
         <Process />
         <Contact />
       </main>
