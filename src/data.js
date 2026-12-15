@@ -96,6 +96,46 @@ export const IMPACT = [
   },
 ]
 
+// Open-source projects on GitHub (screenshots saved in public/code/)
+export const OPEN_SOURCE = [
+  {
+    name: 'VibeCode: Legends of Elyndor',
+    category: { en: 'AI multi-agent game', fr: 'Jeu IA multi-agents' },
+    img: '/code/elyndor.jpg',
+    repo: 'https://github.com/guillainbisimwa/vibecode-elyndor-game',
+    demo: null,
+    desc: {
+      en: 'A dark-fantasy RPG played in the browser in real-time 3D. Six collaborating AI agents (Google ADK) design the world, write the lore, balance combat and keep the story consistent, with a custom MCP server and an evaluation pipeline.',
+      fr: 'Un RPG de dark fantasy jouable dans le navigateur, en 3D temps réel. Six agents IA collaboratifs (Google ADK) conçoivent le monde, écrivent l’histoire, équilibrent les combats et assurent la cohérence du récit, avec un serveur MCP sur mesure et un pipeline d’évaluation.',
+    },
+    tags: ['Google ADK', 'MCP', 'Three.js', 'FastAPI'],
+  },
+  {
+    name: 'Adventures of Marius',
+    category: { en: '2D platform game', fr: 'Jeu de plateforme 2D' },
+    img: '/code/game-adventure.jpg',
+    repo: 'https://github.com/guillainbisimwa/Game-adventure',
+    demo: 'https://guillainbisimwa.github.io/Game-adventure/dist/',
+    desc: {
+      en: 'A side-scrolling platformer built with Phaser 3: run and jump through the level, collect gifts, dodge monsters and post your score to an online leaderboard.',
+      fr: 'Un jeu de plateforme à défilement horizontal créé avec Phaser 3 : courez, sautez, ramassez des cadeaux, évitez les monstres et publiez votre score dans un classement en ligne.',
+    },
+    tags: ['Phaser 3', 'JavaScript', 'Webpack', 'Jest'],
+  },
+  {
+    name: 'DRC Ebola Evolution',
+    category: { en: 'Data science · Public health', fr: 'Data science · Santé publique' },
+    img: '/code/ebola.jpg',
+    repo: 'https://github.com/guillainbisimwa/DRC-ebola-evolution',
+    demo: null,
+    desc: {
+      en: 'An interactive dashboard tracking the Ebola outbreak in North Kivu and Ituri (DRC) since 2018: confirmed cases and deaths by health zone, monthly trends by province and fatality ratios, from Ministry of Health open data.',
+      fr: 'Un tableau de bord interactif qui suit l’épidémie d’Ebola au Nord-Kivu et en Ituri (RDC) depuis 2018 : cas et décès confirmés par zone de santé, évolution mensuelle par province et taux de létalité, à partir des données ouvertes du ministère de la Santé.',
+    },
+    tags: ['Python', 'Flask', 'Dash', 'PostgreSQL'],
+  },
+]
+
 export const PROJECTS = [
   {
     id: 'ona',
