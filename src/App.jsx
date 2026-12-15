@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useMotionValue, useScroll, useSpring, animate } from 'framer-motion'
 import { useLang } from './i18n.jsx'
-import { COMPANY, PROJECTS, SERVICES, CERTIFICATIONS, STATS, STACK, PROCESS, SECTORS, PILLARS, IMPACT, ARTICLES, MEDIUM_PROFILE } from './data.js'
+import { COMPANY, PROJECTS, SERVICES, CERTIFICATIONS, STATS, STACK, PROCESS, SECTORS, PILLARS, IMPACT, ARTICLES, MEDIUM_PROFILE, OPEN_SOURCE } from './data.js'
 
 const Hero3D = lazy(() => import('./components/Hero3D.jsx'))
 const Showcase3D = lazy(() => import('./components/Showcase3D.jsx'))
@@ -347,6 +347,42 @@ function Impact() {
   )
 }
 
+function OpenSource() {
+  const { t, tr } = useLang()
+  return (
+    <section id="code" className="section">
+      <div className="container">
+        <Reveal>
+          <p className="kicker">{t.code.kicker}</p>
+          <h2>{t.code.h2}</h2>
+          <p className="text narrow">{t.code.text}</p>
+        </Reveal>
+        <div className="grid impact">
+          {OPEN_SOURCE.map((x, i) => (
+            <Reveal key={x.repo} delay={i * 0.08}>
+              <article className="impact-card post">
+                <a className="impact-img" href={x.demo || x.repo} target="_blank" rel="noreferrer">
+                  <img src={x.img} alt={x.name} loading="lazy" />
+                </a>
+                <div className="impact-body">
+                  <p className="cat">{tr(x.category)}</p>
+                  <h3>{x.name}</h3>
+                  <p>{tr(x.desc)}</p>
+                  <div className="tags">{x.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                  <div className="code-links">
+                    <a href={x.repo} target="_blank" rel="noreferrer">{t.code.repo} ↗</a>
+                    {x.demo && <a href={x.demo} target="_blank" rel="noreferrer">{t.code.demo} ↗</a>}
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 const fmtDate = (d, lang) =>
   new Date(d).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 
@@ -487,6 +523,7 @@ export default function App() {
         <Services />
         <Work webgl={webgl} />
         <Impact />
+        <OpenSource />
         <Blog />
         <Process />
         <Contact />

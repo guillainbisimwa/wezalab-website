@@ -30,6 +30,11 @@ export const UI = {
       kicker: 'Research & impact', h2: 'Technology for sustainable development.',
       text: 'Beyond client work, we lead initiatives that tackle regional challenges head-on.',
     },
+    code: {
+      kicker: 'Open source', h2: 'Built in the open.',
+      text: 'Games, AI agents and data science: side projects and experiments we publish on GitHub.',
+      repo: 'View code', demo: 'Live demo',
+    },
     blog: {
       kicker: 'Blog', h2: 'Notes from the lab.',
       text: 'Articles on AI, security engineering and software craft, published on Medium.',
@@ -73,6 +78,11 @@ export const UI = {
     impact: {
       kicker: 'Recherche & impact', h2: 'La technologie au service du développement durable.',
       text: 'Au-delà de nos projets clients, nous menons des initiatives qui s’attaquent directement aux défis de la région.',
+    },
+    code: {
+      kicker: 'Open source', h2: 'Construit en open source.',
+      text: 'Jeux, agents IA et data science : des projets et expérimentations que nous publions sur GitHub.',
+      repo: 'Voir le code', demo: 'Démo en ligne',
     },
     blog: {
       kicker: 'Blog', h2: 'Carnets du labo.',
