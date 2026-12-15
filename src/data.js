@@ -1,3 +1,8 @@
+import {
+  siReact, siNextdotjs, siTypescript, siNodedotjs, siExpo, siLaravel, siPostgresql, siRedis,
+  siDocker, siSolidity, siN8n, siThreedotjs, siTailwindcss,
+} from 'simple-icons'
+
 // ───────────── Edit this file to update the site content ─────────────
 export const COMPANY = {
   name: 'Weza ICT Laboratory',
@@ -14,6 +19,7 @@ export const COMPANY = {
     { label: 'Facebook', url: 'https://www.facebook.com/wezalab' },
     { label: 'X / Twitter', url: 'https://twitter.com/wezalab' },
     { label: 'GitHub', url: 'https://github.com/Wezalab' },
+    { label: 'Medium', url: 'https://medium.com/@guillainbisimwa' },
   ],
 }
 
@@ -172,10 +178,24 @@ export const STATS = [
   { value: 9, suffix: '+', label: 'Years of engineering' },
 ]
 
+// Logos: simple-icons (official brand SVGs). `icon: null` shows a generic mark.
 export const STACK = [
-  'React', 'Next.js', 'TypeScript', 'Node.js', 'React Native', 'Expo', 'Laravel',
-  'PostgreSQL', 'Redis', 'WebSockets', 'Docker', 'Solidity / EVM', 'n8n', 'OpenAI',
-  'Three.js', 'Tailwind',
+  { name: 'React', icon: siReact },
+  { name: 'Next.js', icon: siNextdotjs },
+  { name: 'TypeScript', icon: siTypescript },
+  { name: 'Node.js', icon: siNodedotjs },
+  { name: 'React Native', icon: siReact },
+  { name: 'Expo', icon: siExpo },
+  { name: 'Laravel', icon: siLaravel },
+  { name: 'PostgreSQL', icon: siPostgresql },
+  { name: 'Redis', icon: siRedis },
+  { name: 'WebSockets', icon: null },
+  { name: 'Docker', icon: siDocker },
+  { name: 'Solidity / EVM', icon: siSolidity },
+  { name: 'n8n', icon: siN8n },
+  { name: 'OpenAI', icon: null },
+  { name: 'Three.js', icon: siThreedotjs },
+  { name: 'Tailwind', icon: siTailwindcss },
 ]
 
 export const PROCESS = [
@@ -183,4 +203,49 @@ export const PROCESS = [
   { n: '02', title: 'Design', text: 'Rapid prototypes and clear user flows, tested with the people who will use them.' },
   { n: '03', title: 'Build', text: 'Clean, tested code shipped in short iterations you can see and react to.' },
   { n: '04', title: 'Scale', text: 'Monitoring, training and support so your platform keeps growing with you.' },
+]
+
+// Articles from https://medium.com/@guillainbisimwa (cover images saved in public/blog/)
+export const MEDIUM_PROFILE = 'https://medium.com/@guillainbisimwa'
+export const ARTICLES = [
+  {
+    title: 'When AI becomes an artist: Teaching a Neural Network to repaint your photos',
+    url: 'https://guillainbisimwa.medium.com/when-ai-becomes-an-artist-teaching-a-neural-network-to-repaint-your-photos-ea8fd83c3696',
+    img: '/blog/ai-artist.jpg',
+    date: '2026-11-01',
+    tags: ['AI', 'PyTorch', 'CNN'],
+    excerpt: 'A network trained to recognise cats and cars can also paint. A hands-on walkthrough of neural style transfer, rebuilt in a Colab notebook.',
+  },
+  {
+    title: 'I Applied for a Job. They Opened a Shell on My Mac.',
+    url: 'https://guillainbisimwa.medium.com/i-applied-for-a-job-they-opened-a-shell-on-my-mac-2e60e668fa44',
+    img: '/blog/job-shell-attack.jpg',
+    date: '2026-10-30',
+    tags: ['Cybersecurity', 'Shell', 'Cyberattack'],
+    excerpt: 'Six weeks of polite messages, a role overview, an application form, and a 182-byte file that gave a stranger a terminal on my laptop.',
+  },
+  {
+    title: 'We built end-to-end encryption that even we can’t break: Here’s how',
+    url: 'https://guillainbisimwa.medium.com/we-built-end-to-end-encryption-that-even-we-cant-break-here-s-how-c38e536a1d73',
+    img: '/blog/e2e-encryption.jpg',
+    date: '2025-10-12',
+    tags: ['Android', 'Kotlin', 'Cryptography'],
+    excerpt: 'The technical journey from “just encrypt it” to military-grade security in an Android messaging app.',
+  },
+  {
+    title: 'Big O notation 1/2',
+    url: 'https://guillainbisimwa.medium.com/big-o-notation-1-2-a816906a03d2',
+    img: '/blog/big-o-notation.jpg',
+    date: '2021-03-08',
+    tags: ['Algorithms', 'Big O', 'Complexity'],
+    excerpt: 'Big O describes the performance and complexity of an algorithm. A first introduction to measuring time and space complexity.',
+  },
+  {
+    title: 'Behavioral questions.',
+    url: 'https://guillainbisimwa.medium.com/behavioral-questions-fffd64fa5b8c',
+    img: '/blog/behavioral-questions.jpg',
+    date: '2021-02-22',
+    tags: ['Interview', 'Preparation'],
+    excerpt: 'Asked questions to test your personality? Stay focused and logical: they are not going to bite you, it’s just questions.',
+  },
 ]
